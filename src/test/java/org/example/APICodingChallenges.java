@@ -10,6 +10,7 @@ import java.util.*;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.hamcrest.Matchers.*;
 
 public class APICodingChallenges {
 
@@ -57,7 +58,7 @@ public class APICodingChallenges {
     @Test
     public void problem3()
     {
-        //Solution : User JsonSchemaValidator from RestAssured
+        //Solution : Use JsonSchemaValidator from RestAssured
                 given()
                 .header("x-api-key", "reqres-free-v1")
                 .when()
@@ -66,5 +67,18 @@ public class APICodingChallenges {
                 .assertThat()
                 .body(matchesJsonSchemaInClasspath("userScehma.json"))
                         .log();
+    }
+
+    //Problem 4 : Validate Response Time
+    @Test
+    public void problem4()
+    {
+        //Solution : use time method and dependecy for hamcrest
+        given()
+                .header("x-api-key", "reqres-free-v1")
+                .when()
+                .get("/users?page=1")
+                .then()
+                .time(lessThan(5000L));
     }
 }
